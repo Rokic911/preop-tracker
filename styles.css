@@ -6,3 +6,13 @@
 
 /* Coach Mode */
 .coach-hero{display:flex;align-items:center;gap:18px;padding:18px;border-radius:20px;background:linear-gradient(120deg,#172b4c,#2866c8);color:#fff;overflow:hidden}.coach-hero img{width:128px;height:155px;object-fit:contain;object-position:center bottom;flex-shrink:0}.coach-hero h2{margin:4px 0;font-size:23px;line-height:1.15}.coach-hero p{margin:7px 0 0;color:#dce8ff;font-size:13px}.coach-plan{display:grid;gap:10px}.coach-item{border:1px solid var(--line);border-radius:13px;padding:13px}.coach-item-head,.coach-metrics{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.coach-metrics{font-size:12px;color:var(--muted);margin:10px 0}.coach-item p,.coach-rules{font-size:13px;color:var(--muted);margin:8px 0 0}.coach-callout{padding:14px;border-radius:12px;background:var(--warn);font-size:13px}.coach-rules{padding-left:20px}.clearance-label{display:flex!important;align-items:center;gap:8px;color:var(--ink)!important}.clearance-label input{width:auto}.danger{color:#b45309}@media(max-width:520px){.coach-hero{align-items:flex-end;gap:8px;padding:12px}.coach-hero img{width:94px;height:130px}.coach-hero h2{font-size:18px}.coach-hero p{font-size:11px}}
+
+/* PreOp Tracker 3.0 – additive recovery and coach insights */
+.recovery-entry{margin:14px 0}
+.coach-insights{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.coach-insights h3{margin:0 0 10px}
+.coach-trend-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.coach-trend{background:var(--soft);border-radius:12px;padding:11px}
+.coach-trend span{display:block;color:var(--muted);font-size:11px;line-height:1.35}
+.coach-trend strong{display:block;font-size:21px;margin-top:5px}
+@media(max-width:520px){.coach-trend-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}

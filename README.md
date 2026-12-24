@@ -1,39 +1,19 @@
-# PreOp Tracker 2.0
+# PreOp Tracker 3.0 Beta 1
 
-Bilingual Croatian/English installable PWA. Existing v1 workout data is preserved by continuing to use the `preop-v1` localStorage key. The first launch will add an empty calendar event list without replacing existing workouts.
+## Visual continuity
+This build intentionally preserves the 2.2 visual identity, avatar, images, navigation, calendar, journal, progress, exercise atlas and blue coach design.
 
-## Version 2 features
-- Existing workout diary, pain/swelling/RPE and kettlebell tracking
-- In-app monthly calendar with editable reminders/events
-- Progress charts for RPE, post-workout pain and swelling
-- PDF export through the browser print dialog (choose **Save as PDF**)
-- CSV export and JSON backup/restore
-- Exercise atlas with schematic illustrations, search and categories
-- Croatian/English, light/dark/system appearance
-- Offline cache and Add to Home Screen support
+## Changes
+- Coach analyses up to the last five completed workouts, not only the latest entry.
+- Coach displays averages for RPE, post-workout pain, swelling and recorded fatigue, plus missing 24-hour follow-ups.
+- Workout journal adds optional fatigue, sleep quality, next-day pain and next-day swelling fields.
+- Worsening pain/swelling, high RPE (8+) or high recorded fatigue pause progression.
+- Exercise suggestions remain limited to explicitly clinician-cleared exercises and never automatically increase weight.
+- CSV export includes the new recovery fields.
+- Existing localStorage key `preop-v1` is unchanged. Existing workouts, events and settings are retained; new fields are optional.
 
-## Important notification limitation
-The app can request browser notification permission, but actual scheduled push notifications while the app is closed are **not enabled in this static build**. GitHub Pages is static hosting and does not provide a push delivery backend. To enable reliable push, connect a push provider/service (for example OneSignal or a self-hosted Web Push backend), configure its application keys and subscription endpoint, and test on the installed iPhone PWA. The permission button alone does not create a working push reminder system.
+## Important
+This is a local, rule-based tracking aid, not an AI medical system or a substitute for clinician guidance. Do not mark an exercise as cleared unless a clinician approved that exact exercise and position. Next-day fields should be entered by editing the workout record after approximately 24 hours.
 
-## Publish on GitHub Pages
-Upload all files from this folder to the root of the existing `preop-tracker` repository, replacing the v1 files. Keep the repository static; do not put workout backups or private health notes in GitHub. GitHub Pages should remain configured as `Deploy from a branch` → `main` → `/(root)`.
-
-After GitHub Pages finishes deploying, open the site on iPhone in Safari, tap Share → Add to Home Screen. Open the installed app once while online so it can cache the latest version.
-
-## Data and medical safety
-Workout records and calendar events are stored only in this browser/device. JSON backups are required before changing devices or clearing browser data. The atlas is a reference catalogue, not a prescription or medical clearance. Any exercise involving the foot/ankle or stationary bike requires explicit approval from the treating clinician/physiotherapist. Stop if pain or swelling worsens.
-
-
-## Version 2.1 – Coach Mode
-- Added a cartoon coach dashboard with conservative progression suggestions based on logged sessions.
-- Exercise entries include an explicit clinician-clearance checkbox. The coach only analyzes exercises marked as cleared.
-- Progression is limited to one additional rep per set up to 12 reps; it never automatically increases kettlebell weight.
-- Pain, swelling, or high RPE signals suppress progression. This is a logging aid, not medical advice or a rehabilitation prescription.
-- Existing `preop-v1` localStorage key is retained for data continuity. Export a JSON backup before updating.
-
-
-## Version 2.2 – Coach fix
-- Coach analysis now runs on page render and when the refresh button is pressed.
-- Exercise entries include an explicit clinician-clearance checkbox; only marked exercises can appear in the coach suggestion.
-- Existing localStorage key `preop-v1` is unchanged. Existing workouts and reminders are not cleared.
-- Coach suggestions are conservative and do not replace medical clearance.
+## Deployment
+Back up the current app data before deployment. Replace the repository files with the contents of this folder at the repository root. The service-worker cache name is bumped to force the new assets to load.
