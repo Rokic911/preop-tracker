@@ -30,3 +30,10 @@ Workout records and calendar events are stored only in this browser/device. JSON
 - Progression is limited to one additional rep per set up to 12 reps; it never automatically increases kettlebell weight.
 - Pain, swelling, or high RPE signals suppress progression. This is a logging aid, not medical advice or a rehabilitation prescription.
 - Existing `preop-v1` localStorage key is retained for data continuity. Export a JSON backup before updating.
+
+
+## Version 2.2 – Coach fix
+- Coach analysis now runs on page render and when the refresh button is pressed.
+- Exercise entries include an explicit clinician-clearance checkbox; only marked exercises can appear in the coach suggestion.
+- Existing localStorage key `preop-v1` is unchanged. Existing workouts and reminders are not cleared.
+- Coach suggestions are conservative and do not replace medical clearance.
