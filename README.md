@@ -1,19 +1,17 @@
-# PreOp Tracker 3.0 Beta 1
+# PreOp Tracker 3.0 Beta 2
 
-## Visual continuity
-This build intentionally preserves the 2.2 visual identity, avatar, images, navigation, calendar, journal, progress, exercise atlas and blue coach design.
+## Exercise Atlas update
+- Replaced the generic repeated figure with 18 exercise-specific SVG illustrations and descriptions.
+- Atlas categories: 3 back, 3 biceps, 3 chest, 3 triceps, 3 core and 3 mobility exercises.
+- Equipment limited to kettlebells and bodyweight; no resistance bands.
+- Each exercise shows muscle group, position, equipment, instructions and a caution where clinician clearance is needed.
+- Exercise choices are predominantly seated or lying to avoid unnecessary foot/ankle loading.
 
-## Changes
-- Coach analyses up to the last five completed workouts, not only the latest entry.
-- Coach displays averages for RPE, post-workout pain, swelling and recorded fatigue, plus missing 24-hour follow-ups.
-- Workout journal adds optional fatigue, sleep quality, next-day pain and next-day swelling fields.
-- Worsening pain/swelling, high RPE (8+) or high recorded fatigue pause progression.
-- Exercise suggestions remain limited to explicitly clinician-cleared exercises and never automatically increase weight.
-- CSV export includes the new recovery fields.
-- Existing localStorage key `preop-v1` is unchanged. Existing workouts, events and settings are retained; new fields are optional.
+## Existing functionality retained
+Calendar, workout journal, progress charts, Coach, local storage key, backups, CSV/PDF export, theme and language settings remain in place.
 
-## Important
-This is a local, rule-based tracking aid, not an AI medical system or a substitute for clinician guidance. Do not mark an exercise as cleared unless a clinician approved that exact exercise and position. Next-day fields should be entered by editing the workout record after approximately 24 hours.
+## Safety
+This catalogue is not medical clearance or a prescribed rehabilitation plan. Several movements require explicit clinician approval. Use only movements and positions cleared by the treating physician or physiotherapist, particularly before the planned foot surgery. Stop if pain or swelling increases.
 
-## Deployment
-Back up the current app data before deployment. Replace the repository files with the contents of this folder at the repository root. The service-worker cache name is bumped to force the new assets to load.
+## Deploy
+Back up current data, then replace the deployed app files with this folder's contents. Service worker cache was bumped to Beta 2.
