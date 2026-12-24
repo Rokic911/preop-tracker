@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="hr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111827"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
+<title>PreOp Tracker</title><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header><div><div class="eyebrow" data-i18n="subtitle">PRE-OP PRIPREMA</div><h1>PreOp Tracker</h1></div><div class="head-actions"><button id="themeBtn" aria-label="Theme">◐</button><button id="langBtn">HR / EN</button></div></header>
+<main>
+<section class="hero card"><div><div class="eyebrow" data-i18n="countdown">DO OPERACIJE</div><div class="count" id="countdown">—</div><div class="muted" data-i18n="surgeryDate">Planirani datum: 2. ožujka 2027.</div></div><div class="pulse">✚</div></section>
+<nav class="tabs"><button class="tab active" data-tab="today" data-i18n="today">Danas</button><button class="tab" data-tab="log" data-i18n="log">Dnevnik</button><button class="tab" data-tab="progress" data-i18n="progress">Napredak</button><button class="tab" data-tab="settings" data-i18n="settings">Postavke</button></nav>
+<section id="today" class="view active">
+<div class="section-title"><div><div class="eyebrow" data-i18n="daily">DNEVNI PREGLED</div><h2 data-i18n="trainingToday">Današnji trening</h2></div><button class="primary" id="newWorkout" data-i18n="addWorkout">＋ Dodaj trening</button></div>
+<div id="todayList"></div>
+<div class="card safety"><strong data-i18n="safetyTitle">Sigurnosna napomena</strong><p data-i18n="safetyText">Aplikacija bilježi trening, ali ne određuje što je medicinski sigurno. Vježbe za noge i sobni bicikl koristi samo uz odobrenje liječnika ili fizioterapeuta. Prekini ako se bol ili oticanje pogoršaju.</p></div>
+</section>
+<section id="log" class="view"><div class="section-title"><div><div class="eyebrow" data-i18n="history">POVIJEST</div><h2 data-i18n="trainingLog">Dnevnik treninga</h2></div></div><div id="historyList"></div></section>
+<section id="progress" class="view"><div class="section-title"><div><div class="eyebrow" data-i18n="trends">TRENDOVI</div><h2 data-i18n="yourProgress">Tvoj napredak</h2></div></div><div id="stats" class="stats"></div><div class="card"><h3 data-i18n="recentSessions">Nedavni treninzi</h3><div id="chart"></div></div><button class="secondary" id="exportBtn" data-i18n="export">Izvezi CSV izvještaj</button></section>
+<section id="settings" class="view"><div class="section-title"><div><div class="eyebrow" data-i18n="preferences">PREFERENCIJE</div><h2 data-i18n="settings">Postavke</h2></div></div>
+<div class="card form"><label data-i18n="surgeryDateLabel">Datum operacije</label><input id="surgeryDate" type="date" value="2027-03-02"><label data-i18n="language">Jezik</label><select id="language"><option value="hr">Hrvatski</option><option value="en">English</option></select><label data-i18n="appearance">Izgled</label><select id="appearance"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select><p class="muted" data-i18n="localStorage">Podaci se čuvaju lokalno u pregledniku ovog uređaja. Redovito izvozi sigurnosnu kopiju.</p><button class="secondary" id="backupBtn" data-i18n="backup">Preuzmi sigurnosnu kopiju</button><label class="secondary file-label" for="restoreFile" data-i18n="restore">Vrati sigurnosnu kopiju</label><input id="restoreFile" type="file" accept="application/json"></div>
+</section>
+</main>
+<dialog id="workoutDialog"><form id="workoutForm" method="dialog"><div class="dialog-head"><h2 id="dialogTitle">Novi trening</h2><button type="button" class="close" id="closeDialog">×</button></div>
+<label data-i18n="date">Datum</label><input id="wDate" type="date" required>
+<label data-i18n="workoutName">Naziv treninga</label><input id="wName" placeholder="Npr. Gornji dio tijela">
+<div class="grid2"><div><label data-i18n="duration">Trajanje (min)</label><input id="wDuration" type="number" min="0" max="300" value="25"></div><div><label data-i18n="rpe">Intenzitet RPE (1–10)</label><input id="wRpe" type="number" min="1" max="10" value="5"></div></div>
+<div class="grid2"><div><label data-i18n="painBefore">Bol prije (0–10)</label><input id="painBefore" type="number" min="0" max="10" value="0"></div><div><label data-i18n="painAfter">Bol poslije (0–10)</label><input id="painAfter" type="number" min="0" max="10" value="0"></div></div>
+<div class="grid2"><div><label data-i18n="swellingBefore">Oticanje prije (0–3)</label><select id="swellingBefore"><option value="0">0 – nema</option><option value="1">1 – blago</option><option value="2">2 – umjereno</option><option value="3">3 – izraženo</option></select></div><div><label data-i18n="swellingAfter">Oticanje poslije (0–3)</label><select id="swellingAfter"><option value="0">0 – nema</option><option value="1">1 – blago</option><option value="2">2 – umjereno</option><option value="3">3 – izraženo</option></select></div></div>
+<div class="divider"></div><div class="section-title"><h3 data-i18n="exercises">Vježbe</h3><button type="button" class="secondary small" id="addExercise" data-i18n="addExercise">＋ Vježba</button></div><div id="exerciseRows"></div>
+<div class="divider"></div><h3 data-i18n="bike">Sobni bicikl</h3><div class="grid2"><div><label data-i18n="bikeMinutes">Trajanje (min)</label><input id="bikeMinutes" type="number" min="0" value="0"></div><div><label data-i18n="bikeResistance">Otpor / razina</label><input id="bikeResistance" placeholder="Npr. 2 / low"></div></div>
+<label data-i18n="notes">Bilješke</label><textarea id="wNotes" rows="3" placeholder="Kako si se osjećao?"></textarea>
+<div class="dialog-actions"><button type="button" class="secondary" id="cancelWorkout" data-i18n="cancel">Odustani</button><button type="submit" class="primary" data-i18n="saveWorkout">Spremi trening</button></div></form></dialog>
+<footer>PreOp Tracker · v1.0 · <span data-i18n="privateData">Privatni dnevnik treninga</span></footer>
+<script src="app.js"></script>
+</body></html>
