@@ -18,3 +18,7 @@ Ovo je razvojna verzija, nije konačna Beta 4.
 - Ostalih 17 vježbi još nemaju kompletan set od tri vizuala.
 - Ova aplikacija bilježi trening i raspored; ne određuje medicinsku sigurnost. Vježbe koristiti samo u skladu s uputama liječnika/fizioterapeuta.
 - Prije testiranja na glavnom uređaju izvesti sigurnosnu kopiju iz Postavki.
+
+
+## Approved exercise catalog update
+The previous generated atlas illustrations and photo assets have been removed. The Atlas and standalone gallery now display the exact user-approved composite visual at `assets/approved-exercise-catalog.png`, unchanged and uncropped.
